@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing Cards</title>
+  <style>
+    @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --card-bg: #ffffff;
+      --text-dark: #0f172a;
+      --price-color: #16a34a;
+      --bg: #f1f5f9;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      margin: 0;
+      padding: 80px 20px 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px; /* Increased margin between cards */
+      justify-items: center;
+      transition: background 0.3s ease, filter 0.3s ease;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text-dark: #f1f5f9;
+      --price-color: #4ade80;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .toggle-btn {
+      background: var(--card-bg);
+      color: var(--text-dark);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+    }
+
+    .toggle-btn i {
+      font-size: 1rem;
+    }
+
+    .toggle-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .pricing-card {
+      background: var(--card-bg);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 10px; /* Additional margin around each card */
+      width: 100%;
+      max-width: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    .pricing-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .pricing-price {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--price-color);
+      margin-bottom: 16px;
+    }
+
+    .pricing-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px 0;
+    }
+
+    .pricing-features li {
+      padding: 8px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    .pricing-btn {
+      background: var(--primary);
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .pricing-btn:hover {
+      background: var(--primary-dark);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="theme-toggle">
+    <button class="toggle-btn" onclick="toggleDarkMode()"><i class="fas fa-moon"></i> Theme</button>
+    <button class="toggle-btn" onclick="toggleBrightness()"><i class="fas fa-lightbulb"></i> Brightness</button>
+  </div>
+
+  <div class="pricing-card">
+    <h2 class="pricing-title">Basic Plan</h2>
+    <p class="pricing-price">$9.99 / month</p>
+    <ul class="pricing-features">
+      <li>1 GB Storage</li>
+      <li>Basic Support</li>
+      <li>All Core Features</li>
+    </ul>
+    <button class="pricing-btn">Start Trial</button>
+  </div>
+
+  <div class="pricing-card">
+    <h2 class="pricing-title">Pro Plan</h2>
+    <p class="pricing-price">$19.99 / month</p>
+    <ul class="pricing-features">
+      <li>10 GB Storage</li>
+      <li>Priority Support</li>
+      <li>Advanced Features</li>
+    </ul>
+    <button class="pricing-btn">Choose Pro</button>
+  </div>
+
+  <div class="pricing-card">
+    <h2 class="pricing-title">Enterprise Plan</h2>
+    <p class="pricing-price">$49.99 / month</p>
+    <ul class="pricing-features">
+      <li>Unlimited Storage</li>
+      <li>24/7 Support</li>
+      <li>Custom Solutions</li>
+    </ul>
+    <button class="pricing-btn">Contact Sales</button>
+  </div>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark');
+    }
+
+    function toggleBrightness() {
+      document.body.style.filter = document.body.style.filter === 'brightness(0.85)' ? 'brightness(1)' : 'brightness(0.85)';
+    }
+  </script>
+
+</body>
+</html>
